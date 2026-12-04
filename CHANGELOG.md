@@ -5,7 +5,7 @@ All notable updates to the **ShareMeal** surplus food redistribution platform ar
 ## [1.2.0] - 2026-12-04
 
 ### Added
-- MIT `LICENSE`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `CONTRIBUTING.md`, and `CHANGELOG.md`.
+- `CODE_OF_CONDUCT.md`, `SECURITY.md`, `CONTRIBUTING.md`, and `CHANGELOG.md`.
 - GitHub Actions CI pipeline (`.github/workflows/ci.yml`) and `pytest.ini` test configuration.
 - Automated platform diagnostic probe (`scripts/verify_platform.py`).
 - Full 8-stage end-to-end integration suite (`tests/test_integration.py`) and HTTP portal tests (`tests/test_role_routes.py`).
