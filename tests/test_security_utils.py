@@ -39,3 +39,14 @@ def test_sanitize_input():
     safe = sanitize_input(unsafe)
     assert "<script>" not in safe
     assert "&lt;script&gt;" in safe
+
+
+
+def test_phone_and_donation_validation_edge_cases():
+    from utils.validators import validate_phone
+    assert validate_phone("+1 (555) 234-5678") is True
+    assert validate_phone("12") is False
+
+    ok, errs = validate_donation_input({"food_name": "", "quantity_published": -5})
+    assert ok is False
+    assert "food_name" in errs
