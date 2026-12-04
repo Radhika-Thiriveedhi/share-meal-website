@@ -28,3 +28,23 @@ def test_admin_user_verification_and_suspension(test_storage, test_data_dir):
     auth_success, auth_msg, _ = AuthService.authenticate("pending_bistro@food.com", "ValidPass@123")
     assert auth_success is False
     assert "suspended" in auth_msg
+
+
+
+def test_admin_api_summary_endpoint(test_data_dir):
+    from app import create_app
+    app = create_app()
+    app.config['TESTING'] = True
+    client = app.test_client()
+
+    # Unauthenticated redirects to login
+    assert client.get('/admin/api/summary').status_code == 302
+
+    # Authenticated admin receives JSON summary
+    with client.session_transaction() as sess:
+        sess['user_id'] = 'admin_1'
+        sess['role'] = 'admin'
+        sess['name'] = 'Admin'
+    res = client.get('/admin/api/summary')
+    assert res.status_code == 200
+    assert 'total_published' in res.get_json()

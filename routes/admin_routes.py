@@ -1,6 +1,6 @@
 import io
 from datetime import datetime
-from flask import Blueprint, render_template, request, redirect, url_for, flash, session, Response
+from flask import Blueprint, render_template, request, redirect, url_for, flash, session, Response, jsonify
 from storage.json_storage import storage
 from services.safety_service import SafetyService
 from services.backup_service import BackupService
@@ -284,3 +284,11 @@ def create_backup():
     )
     flash(f"Database snapshot created successfully: {filename}", "success")
     return redirect(url_for('admin.backups'))
+
+
+@admin_bp.route('/api/summary')
+@login_required
+@role_required('admin')
+def api_summary():
+    """Return live platform analytics summary as JSON for administrators."""
+    return jsonify(AnalyticsService.get_summary_metrics())
