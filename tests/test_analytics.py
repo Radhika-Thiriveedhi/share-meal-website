@@ -1,4 +1,5 @@
 import pytest
+from datetime import datetime, timedelta
 from services.analytics_service import AnalyticsService
 from services.donation_service import DonationService
 from services.request_service import RequestService
@@ -47,8 +48,8 @@ def test_analytics_metrics_with_data(test_data_dir):
         "food_category": "bakery_bread",
         "quantity_published": 50,
         "unit": "portions",
-        "preparation_datetime": "2026-11-05T08:00",
-        "collection_deadline": "2026-11-06T18:00",
+        "preparation_datetime": (datetime.utcnow() - timedelta(hours=1)).isoformat(),
+        "collection_deadline": (datetime.utcnow() + timedelta(hours=12)).isoformat(),
         "storage_conditions": "room_temperature",
         "packaging_condition": "food_grade_containers",
         "pickup_address": "123 Baker St",
