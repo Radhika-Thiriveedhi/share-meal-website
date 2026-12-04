@@ -121,3 +121,15 @@ def test_analytics_csv_export(test_data_dir):
     assert "City Grocer" in csv_content
     assert "Organic Apples" in csv_content
     assert "fresh_produce" in csv_content
+
+
+
+def test_analytics_status_breakdown(test_data_dir):
+    """Verify donation status breakdown aggregation."""
+    storage.insert(Config.DONATIONS_FILE, {"id": "d1", "status": "available"})
+    storage.insert(Config.DONATIONS_FILE, {"id": "d2", "status": "available"})
+    storage.insert(Config.DONATIONS_FILE, {"id": "d3", "status": "distributed"})
+
+    breakdown = AnalyticsService.get_status_breakdown()
+    assert breakdown.get("available") == 2
+    assert breakdown.get("distributed") == 1
