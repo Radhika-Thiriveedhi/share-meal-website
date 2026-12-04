@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, request, redirect, url_for, flash, session
+from flask import Blueprint, render_template, request, redirect, url_for, flash, session, jsonify
 from services.donation_service import DonationService
 from services.request_service import RequestService
 from storage.json_storage import storage
@@ -236,3 +236,30 @@ def history():
         completed_donations=completed_donations,
         total_distributed=total_distributed
     )
+@donor_bp.route('/api/my-donations')
+@login_required
+@role_required('donor')
+@verified_required
+def api_my_donations():
+    """Return JSON summary of surplus food listings owned by the signed-in donor."""
+    donor_id = session.get('user_id')
+    donations = DonationService.get_donor_donations(donor_id)
+    payload = [
+        {
+            'id': d.get('id'),
+            'food_name': d.get('food_name'),
+            'food_category': d.get('food_category'),
+            'status': d.get('status'),
+            'quantity_published': float(d.get('quantity_published', 0)),
+            'quantity_reserved': float(d.get('quantity_reserved', 0)),
+            'quantity_distributed': float(d.get('quantity_distributed', 0)),
+            'quantity_available': float(d.get('quantity_available', 0)),
+            'unit': d.get('unit'),
+            'collection_deadline': d.get('collection_deadline'),
+        }
+        for d in donations
+    ]
+    return jsonify({
+        'count': len(payload),
+        'donations': payload,
+    })

@@ -70,3 +70,17 @@ def test_volunteer_portal_routes(test_data_dir):
 
     for path in ['/volunteer/dashboard', '/volunteer/tasks', '/volunteer/history']:
         assert client.get(path).status_code == 200
+
+def test_donor_api_my_donations_requires_donor_and_returns_json(test_data_dir):
+    app = create_app()
+    app.config['TESTING'] = True
+    client = app.test_client()
+
+    assert client.get('/donor/api/my-donations', follow_redirects=False).status_code == 302
+
+    _login(client, 'greenbites@restaurant.com', 'Donor@123')
+    res = client.get('/donor/api/my-donations')
+    assert res.status_code == 200
+    body = res.get_json()
+    assert 'count' in body and 'donations' in body
+    assert body['count'] == len(body['donations'])
