@@ -127,3 +127,13 @@ class AnalyticsService:
                 d.get('created_at', '')[:10]
             ])
         return output.getvalue()
+
+
+    @staticmethod
+    def get_status_breakdown():
+        """Return count of donations grouped by lifecycle status."""
+        donations = storage.find_all(Config.DONATIONS_FILE)
+        counts = defaultdict(int)
+        for d in donations:
+            counts[d.get('status', 'unknown')] += 1
+        return dict(counts)
