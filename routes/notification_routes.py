@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, redirect, url_for, flash, session, request
+from flask import Blueprint, render_template, redirect, url_for, flash, session, request, jsonify
 from services.notification_service import NotificationService
 from utils.decorators import login_required
 
@@ -30,3 +30,11 @@ def mark_all_read():
     NotificationService.mark_all_as_read(user_id)
     flash("All notifications marked as read.", "info")
     return redirect(url_for('notifications.index'))
+
+
+@notification_bp.route('/api/unread-count')
+@login_required
+def api_unread_count():
+    """Return unread notification count as JSON for authenticated user."""
+    user_id = session.get('user_id')
+    return jsonify({'unread_count': NotificationService.get_unread_count(user_id)})
