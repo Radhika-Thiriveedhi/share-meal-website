@@ -2,11 +2,11 @@ from services.notification_service import NotificationService
 
 
 def test_notification_unread_and_mark_all_read(test_data_dir):
-    NotificationService.notify(
+    NotificationService.send_notification(
         user_id="user_n1",
         title="Pickup Ready",
         message="Your donation request was approved.",
-        category="success",
+        notif_type="success",
         link="/org/requests"
     )
     assert NotificationService.get_unread_count("user_n1") == 1
