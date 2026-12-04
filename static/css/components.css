@@ -418,3 +418,11 @@ select.form-control {
   gap: var(--space-sm);
   background-color: var(--color-bg-subtle);
 }
+
+.modal-close {
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+.modal-close:hover {
+  color: var(--color-primary);
+  transform: scale(1.08);
+}
