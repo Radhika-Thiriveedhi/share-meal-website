@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, request, flash, redirect, url_for
+from flask import Blueprint, render_template, request, flash, redirect, url_for, jsonify
 from storage.json_storage import storage
 from config import Config
 from services.audit_service import AuditService
@@ -90,3 +90,24 @@ def contact():
 def terms():
     """Terms of service and Good Samaritan liability shield documentation."""
     return render_template('public/terms.html')
+
+
+@public_bp.route('/health')
+def health():
+    """Health check endpoint returning service status."""
+    return jsonify({'status': 'ok', 'service': 'ShareMeal'}), 200
+
+
+@public_bp.route('/api/impact')
+def api_impact():
+    """Return live food rescue and environmental savings metrics as JSON."""
+    donations = storage.find_all(Config.DONATIONS_FILE)
+    requests = storage.find_all(Config.REQUESTS_FILE)
+    total_distributed = sum(float(d.get('quantity_distributed', 0)) for d in donations)
+    completed_requests = len([r for r in requests if r.get('status') == 'receipt_confirmed'])
+    return jsonify({
+        'total_distributed': total_distributed,
+        'completed_collections': completed_requests,
+        'co2_saved_kg': round(total_distributed * 2.5, 1),
+        'water_saved_liters': round(total_distributed * 450, 0),
+    })
