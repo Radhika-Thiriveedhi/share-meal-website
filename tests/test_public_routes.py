@@ -31,3 +31,15 @@ def test_contact_form_submission(client):
     }, follow_redirects=True)
     assert res.status_code == 200
     assert b'Thank you for reaching out' in res.data
+
+
+def test_index_renders_for_signed_in_organization(client):
+    with client.session_transaction() as sess:
+        sess['user_id'] = 'org_1'
+        sess['role'] = 'organization'
+        sess['verification_status'] = 'verified'
+        sess['name'] = 'Hope Haven'
+
+    res = client.get('/')
+    assert res.status_code == 200
+    assert b'Request Portions' in res.data
