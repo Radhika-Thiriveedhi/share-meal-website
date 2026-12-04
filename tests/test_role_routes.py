@@ -59,3 +59,14 @@ def test_organization_portal_routes(test_data_dir):
     for path in ['/org/dashboard', '/org/browse', '/org/requests', '/org/history']:
         assert client.get(path).status_code == 200
 
+def test_volunteer_portal_routes(test_data_dir):
+    app = create_app()
+    app.config['TESTING'] = True
+    client = app.test_client()
+
+    res = _login(client, 'alex.v@volunteer.org', 'Vol@123')
+    assert res.status_code == 302
+    assert '/volunteer/dashboard' in res.headers['Location']
+
+    for path in ['/volunteer/dashboard', '/volunteer/tasks', '/volunteer/history']:
+        assert client.get(path).status_code == 200
