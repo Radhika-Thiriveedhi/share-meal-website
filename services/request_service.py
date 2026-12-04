@@ -256,3 +256,66 @@ class RequestService:
             details=f"Cancelled request: {reason}"
         )
         return True, "Request cancelled successfully."
+    @staticmethod
+    def confirm_receipt(request_id, organization_id, rating=5, feedback=""):
+        """
+        Receiving organization confirms delivery handoff and food condition.
+        Transitions request to 'receipt_confirmed', moves reserved quantity to distributed,
+        and marks donation as 'completed' if no available or reserved portions remain.
+        """
+        req = storage.find_by_id(Config.REQUESTS_FILE, request_id)
+        if not req or req.get("organization_id") != organization_id:
+            return False, "Request not found or unauthorized."
+
+        if req.get("status") not in ["delivered", "picked_up"]:
+            return False, f"Cannot confirm receipt for request currently in '{req.get('status')}' status."
+
+        now = datetime.utcnow().isoformat()
+        qty = float(req.get("quantity_requested", 0))
+
+        storage.update(Config.REQUESTS_FILE, request_id, {
+            "status": "receipt_confirmed",
+            "confirmed_time": now,
+            "rating": int(rating),
+            "recipient_feedback": feedback.strip()
+        })
+
+        donation = storage.find_by_id(Config.DONATIONS_FILE, req.get("donation_id"))
+        if donation:
+            curr_reserved = max(0.0, float(donation.get("quantity_reserved", 0)) - qty)
+            curr_distributed = float(donation.get("quantity_distributed", 0)) + qty
+            published = float(donation.get("quantity_published", 0))
+            new_available = max(0.0, published - curr_reserved - curr_distributed)
+
+            new_don_status = "completed" if (new_available == 0 and curr_reserved == 0) else donation.get("status")
+            storage.update(Config.DONATIONS_FILE, donation["id"], {
+                "quantity_reserved": curr_reserved,
+                "quantity_distributed": curr_distributed,
+                "quantity_available": new_available,
+                "status": new_don_status
+            })
+
+            NotificationService.send_notification(
+                user_id=donation["donor_id"],
+                title="Donation Receipt Confirmed!",
+                message=f"{req['organization_name']} verified receipt of {qty} {donation.get('unit')} of '{donation['food_name']}'. Rating: {rating}/5 stars.",
+                notif_type="success",
+                link="/donor/history"
+            )
+
+        if req.get("volunteer_id"):
+            NotificationService.send_notification(
+                user_id=req["volunteer_id"],
+                title="Delivery Confirmed by Charity!",
+                message=f"{req['organization_name']} signed off on your delivery of {qty} portions. Thank you for your service!",
+                notif_type="success",
+                link="/volunteer/history"
+            )
+
+        AuditService.log_event(
+            action="CONFIRM_RECEIPT",
+            resource_type="request",
+            resource_id=request_id,
+            details=f"Receipt confirmed for {qty} portions. Rating: {rating}/5. Feedback: {feedback}"
+        )
+        return True, "Food receipt successfully confirmed."
