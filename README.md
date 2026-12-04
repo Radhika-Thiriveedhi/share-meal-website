@@ -73,3 +73,15 @@ http://127.0.0.1:5000
 
 ## 📜 License
 Developed for social impact and sustainable food redistribution.
+
+
+---
+
+## 🔌 JSON API Endpoints
+- `GET /health` — Service health diagnostics
+- `GET /api/impact` — Live community food rescue and sustainability metrics
+- `GET /notifications/api/unread-count` — Authenticated user unread notification count
+- `GET /admin/api/summary` — Admin analytics KPI summary
+
+## 👥 Contributors
+See [CONTRIBUTORS.md](CONTRIBUTORS.md).
