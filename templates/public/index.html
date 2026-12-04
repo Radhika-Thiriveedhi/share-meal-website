@@ -139,7 +139,7 @@
             </div>
             <div class="card-footer">
               {% if session.get('role') == 'organization' %}
-                <a href="{{ url_for('org.donation_detail', id=don.id) }}" class="btn btn-primary btn-sm">Request Portions &rarr;</a>
+                <a href="{{ url_for('org.donation_detail', donation_id=don.id) }}" class="btn btn-primary btn-sm">Request Portions &rarr;</a>
               {% else %}
                 <a href="{{ url_for('auth.login') }}" class="btn btn-secondary btn-sm">Sign in as NGO to Request</a>
               {% endif %}

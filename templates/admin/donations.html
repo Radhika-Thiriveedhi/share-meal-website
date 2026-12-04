@@ -46,7 +46,7 @@
                     Reserved: {{ don.quantity_reserved }} &bull; Distributed: {{ don.quantity_distributed }}
                   </div>
                 </td>
-                <td style="color:var(--color-warning);">{{ don.collection_deadline|replace('T', ' ')[:16] }}</td>
+                <td style="color:var(--color-warning);">{{ don.collection_deadline[:16]|replace('T', ' ') }}</td>
                 <td>
                   {% set status = don.status %}
                   {% include 'components/_badge.html' %}
