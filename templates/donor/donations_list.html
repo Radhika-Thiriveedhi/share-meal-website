@@ -56,7 +56,7 @@
                   </td>
                   <td>{{ don.storage_conditions|replace('_', ' ')|capitalize }}</td>
                   <td style="color: var(--color-text-muted);">
-                    {{ don.collection_deadline|replace('T', ' ')[:16] }}
+                    {{ don.collection_deadline[:16]|replace('T', ' ') }}
                   </td>
                   <td>
                     {% set status = don.status %}

@@ -26,8 +26,8 @@
           </div>
           <div class="card-body" style="font-size: 0.9rem; line-height: 1.8;">
             <div>Category: <strong>{{ donation.food_category|replace('_', ' ')|capitalize }}</strong></div>
-            <div>Prepared: <strong>{{ donation.preparation_datetime|replace('T', ' ')[:16] }}</strong></div>
-            <div>Collection Deadline: <strong style="color:var(--color-warning);">{{ donation.collection_deadline|replace('T', ' ')[:16] }}</strong></div>
+            <div>Prepared: <strong>{{ donation.preparation_datetime[:16]|replace('T', ' ') }}</strong></div>
+            <div>Collection Deadline: <strong style="color:var(--color-warning);">{{ donation.collection_deadline[:16]|replace('T', ' ') }}</strong></div>
             <div>Storage Holding: <strong>{{ donation.storage_conditions|replace('_', ' ')|capitalize }}</strong></div>
             <div>Packaging Standard: <strong>{{ donation.packaging_condition|replace('_', ' ')|capitalize }}</strong></div>
             

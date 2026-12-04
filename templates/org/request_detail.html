@@ -76,7 +76,7 @@
               <div>Pickup Address: <strong>{{ donation.pickup_address }}</strong></div>
               <div>Storage: <strong>{{ donation.storage_conditions|replace('_', ' ')|capitalize }}</strong></div>
               <div style="margin-top: 0.5rem; color: var(--color-warning); font-weight: 600;">
-                Collection Deadline: {{ donation.collection_deadline|replace('T', ' ')[:16] }}
+                Collection Deadline: {{ donation.collection_deadline[:16]|replace('T', ' ') }}
               </div>
             {% else %}
               <div style="color:var(--color-text-muted);">Donation listing details unavailable.</div>
