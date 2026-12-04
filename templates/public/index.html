@@ -134,7 +134,7 @@
                 Storage: {{ don.storage_conditions|replace('_', ' ')|capitalize }} &bull; Packaging: {{ don.packaging_condition|replace('_', ' ')|capitalize }}
               </div>
               <div style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--color-warning); font-weight: 600;">
-                Collection Deadline: {{ don.collection_deadline|replace('T', ' ')[:16] }}
+                Collection Deadline: {{ don.collection_deadline[:16]|replace('T', ' ') }}
               </div>
             </div>
             <div class="card-footer">
