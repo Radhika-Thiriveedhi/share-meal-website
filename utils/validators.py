@@ -6,6 +6,7 @@ EMAIL_REGEX = re.compile(r"^[\w\.-]+@[\w\.-]+\.\w+$")
 PHONE_REGEX = re.compile(r"^[\d\+\-\s\(\)]{7,20}$")
 
 def validate_email(email: str) -> bool:
+    """Return True if email matches standard format and length bounds."""
     if not email or len(email) > 120:
         return False
     return bool(EMAIL_REGEX.match(email.strip()))
@@ -26,6 +27,7 @@ def validate_password_strength(password: str):
     return True, ""
 
 def validate_phone(phone: str) -> bool:
+    """Return True if phone number matches acceptable international/local format."""
     if not phone:
         return False
     return bool(PHONE_REGEX.match(phone.strip()))
