@@ -4,7 +4,6 @@
 [![Framework](https://img.shields.io/badge/Framework-Flask_3.0-2D5A27.svg)](https://flask.palletsprojects.com)
 [![Storage](https://img.shields.io/badge/Storage-Concurrency_Safe_JSON-D97706.svg)](#technology-stack)
 [![Tests](https://img.shields.io/badge/Tests-36_Passing-2D5A27.svg)](#automated-testing)
-[![License: MIT](https://img.shields.io/badge/License-MIT-D97706.svg)](LICENSE)
 [![CI](https://github.com/Radhika-Thiriveedhi/share-meal-website/actions/workflows/ci.yml/badge.svg)](https://github.com/Radhika-Thiriveedhi/share-meal-website/actions/workflows/ci.yml)
 [![Design](https://img.shields.io/badge/Palette-Muted_Forest_Green_%26_Soft_Amber-2D5A27.svg)](#humanized-uiux-design)
 
@@ -207,4 +206,4 @@ python scripts/verify_platform.py
 
 ## License
 
-Released under the [MIT License](LICENSE).
+Developed for social impact and sustainable food redistribution.
