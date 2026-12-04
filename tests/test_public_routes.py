@@ -20,3 +20,14 @@ def test_public_pages_and_health(client):
     res_impact = client.get('/api/impact')
     assert res_impact.status_code == 200
     assert 'co2_saved_kg' in res_impact.get_json()
+
+
+
+def test_contact_form_submission(client):
+    res = client.post('/contact', data={
+        'name': 'Jane Helper',
+        'email': 'jane@example.com',
+        'message': 'Interested in volunteering for weekend pickups.'
+    }, follow_redirects=True)
+    assert res.status_code == 200
+    assert b'Thank you for reaching out' in res.data
