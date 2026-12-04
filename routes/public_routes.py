@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, request, flash, redirect, url_for
+from flask import Blueprint, render_template, request, flash, redirect, url_for, jsonify
 from storage.json_storage import storage
 from config import Config
 from services.audit_service import AuditService
@@ -90,3 +90,9 @@ def contact():
 def terms():
     """Terms of service and Good Samaritan liability shield documentation."""
     return render_template('public/terms.html')
+
+
+@public_bp.route('/health')
+def health():
+    """Health check endpoint returning service status."""
+    return jsonify({'status': 'ok', 'service': 'ShareMeal'}), 200
