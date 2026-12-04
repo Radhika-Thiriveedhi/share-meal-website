@@ -165,55 +165,8 @@ def confirm_receipt(request_id):
     if request.method == 'POST':
         rating = int(request.form.get('rating', 5))
         feedback = request.form.get('recipient_feedback', '')
-        now = datetime.utcnow().isoformat()
-        qty = float(req.get('quantity_requested', 0))
-
-        storage.update(Config.REQUESTS_FILE, request_id, {
-            'status': 'receipt_confirmed',
-            'confirmed_time': now,
-            'rating': rating,
-            'recipient_feedback': feedback.strip()
-        })
-
-        if donation:
-            curr_reserved = max(0.0, float(donation.get('quantity_reserved', 0)) - qty)
-            curr_distributed = float(donation.get('quantity_distributed', 0)) + qty
-            published = float(donation.get('quantity_published', 0))
-            new_available = max(0.0, published - curr_reserved - curr_distributed)
-
-            new_don_status = 'completed' if (new_available == 0 and curr_reserved == 0) else donation.get('status')
-            storage.update(Config.DONATIONS_FILE, donation['id'], {
-                'quantity_reserved': curr_reserved,
-                'quantity_distributed': curr_distributed,
-                'quantity_available': new_available,
-                'status': new_don_status
-            })
-
-            NotificationService.send_notification(
-                user_id=donation['donor_id'],
-                title="Donation Receipt Confirmed!",
-                message=f"{req['organization_name']} verified receipt of {qty} {donation.get('unit')} of '{donation['food_name']}'. Rating: {rating}/5 stars.",
-                notif_type="success",
-                link="/donor/history"
-            )
-
-        if req.get('volunteer_id'):
-            NotificationService.send_notification(
-                user_id=req['volunteer_id'],
-                title="Delivery Confirmed by Charity!",
-                message=f"{req['organization_name']} signed off on your delivery of {qty} portions. Thank you for your service!",
-                notif_type="success",
-                link="/volunteer/history"
-            )
-
-        AuditService.log_event(
-            action="CONFIRM_RECEIPT",
-            resource_type="request",
-            resource_id=request_id,
-            details=f"Receipt confirmed for {qty} portions. Rating: {rating}/5. Feedback: {feedback}"
-        )
-
-        flash("Food receipt successfully confirmed. Thank you for closing the food relief loop!", "success")
+        ok, msg = RequestService.confirm_receipt(request_id, org_id, rating, feedback)
+        flash(msg, 'success' if ok else 'danger')
         return redirect(url_for('org.history'))
 
     return render_template('org/confirm_receipt.html', req=req, donation=donation)
